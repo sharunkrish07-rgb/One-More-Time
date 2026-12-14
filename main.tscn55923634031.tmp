@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Texture2D" uid="uid://bkdvdc1dhql0s" path="res://bg2.png" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b1b50t0tjg7vr" path="res://smoke.tscn" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://ds2ordn2ny22b" path="res://building2.png" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://d2n1sgntc2rjp" path="res://building 1.png" id="4_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cxxddhns8u2lv" path="res://platform.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://jbhx7w2ixkng" path="res://building3.png" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b4x8l6ugv1m6t" path="res://layer1.png" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://dapx8xd2872r8" path="res://layer2.png" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://cjx3tyh1pyt72" path="res://game_machine.png" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://mg1l3vuwr88m" path="res://player/idle1.png" id="10_w48qg"]
+[ext_resource type="Texture2D" uid="uid://b054l6hyqie2x" path="res://player/run1.png" id="11_vivmo"]
+[ext_resource type="Texture2D" uid="uid://dc7picnv3ijyr" path="res://player/run2.png" id="12_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://bvja11lo15450" path="res://player/run3.png" id="13_yaehf"]
+[ext_resource type="Script" uid="uid://1rlhuxrbm0ja" path="res://anme.gd" id="14_074og"]
+[ext_resource type="Texture2D" uid="uid://bowqu3byuwnkc" path="res://Sprite-0011.png" id="15_vivmo"]
+[ext_resource type="Texture2D" uid="uid://bhlsxfsrwlk75" path="res://box.png" id="16_2cqfq"]
+[ext_resource type="Script" uid="uid://dt4u567d2vahk" path="res://avatar.gd" id="16_yaehf"]
+[ext_resource type="FontFile" uid="uid://b0bkk27obwns7" path="res://StartSignal.ttf" id="18_cegan"]
+[ext_resource type="Script" uid="uid://d344im7nqqsj2" path="res://script.gd" id="19_82xsv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cegan"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_w48qg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vivmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_2cqfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_yaehf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 11.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=282205784]
+
+[node name="Bg2" type="Sprite2D" parent="." unique_id=1475225463]
+z_index = -5
+position = Vector2(573, 191.5)
+scale = Vector2(0.8609249, 0.3956357)
+texture = ExtResource("1_0xm2m")
+
+[node name="smoke" parent="." unique_id=241264809 instance=ExtResource("2_h2yge")]
+z_index = 2
+position = Vector2(52, 111)
+
+[node name="Building2" type="Sprite2D" parent="." unique_id=183497454]
+z_index = -1
+texture_filter = 1
+position = Vector2(1134.0001, 300)
+scale = Vector2(1.5728573, 1.7661871)
+texture = ExtResource("3_1bvp3")
+
+[node name="Building1" type="Sprite2D" parent="." unique_id=119820873]
+visible = false
+z_index = -1
+texture_filter = 1
+position = Vector2(86, 366)
+scale = Vector2(1.0174999, 1.6249998)
+texture = ExtResource("4_lquwl")
+
+[node name="Platform" type="Sprite2D" parent="." unique_id=1126268059]
+texture_filter = 1
+position = Vector2(26, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform2" type="Sprite2D" parent="." unique_id=414349440]
+texture_filter = 1
+position = Vector2(125.00001, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform3" type="Sprite2D" parent="." unique_id=496400329]
+texture_filter = 1
+position = Vector2(222, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform4" type="Sprite2D" parent="." unique_id=965944620]
+texture_filter = 1
+position = Vector2(321.00003, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform5" type="Sprite2D" parent="." unique_id=144494169]
+texture_filter = 1
+position = Vector2(401.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform6" type="Sprite2D" parent="." unique_id=467424917]
+texture_filter = 1
+position = Vector2(500.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform7" type="Sprite2D" parent="." unique_id=461243059]
+texture_filter = 1
+position = Vector2(597.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform8" type="Sprite2D" parent="." unique_id=2027057649]
+texture_filter = 1
+position = Vector2(696.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform9" type="Sprite2D" parent="." unique_id=1092937006]
+texture_filter = 1
+position = Vector2(793.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform10" type="Sprite2D" parent="." unique_id=1370305167]
+texture_filter = 1
+position = Vector2(892.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform11" type="Sprite2D" parent="." unique_id=603790364]
+texture_filter = 1
+position = Vector2(989.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform12" type="Sprite2D" parent="." unique_id=1997021698]
+texture_filter = 1
+position = Vector2(1088.5, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Platform13" type="Sprite2D" parent="." unique_id=76987038]
+texture_filter = 1
+position = Vector2(1188, 598)
+scale = Vector2(2.0625, 2.4583333)
+texture = ExtResource("5_lquwl")
+
+[node name="Building3" type="Sprite2D" parent="." unique_id=770100603]
+z_index = -2
+position = Vector2(232, 372.00003)
+scale = Vector2(1.1289283, 1.4999998)
+texture = ExtResource("6_7mycd")
+
+[node name="Layer1" type="Sprite2D" parent="." unique_id=1227181099]
+z_index = -3
+texture_filter = 1
+position = Vector2(385.5, 323)
+scale = Vector2(0.6721596, 0.83439493)
+texture = ExtResource("7_272bh")
+
+[node name="Layer2" type="Sprite2D" parent="." unique_id=1972998738]
+z_index = -3
+texture_filter = 1
+position = Vector2(1159, 323)
+scale = Vector2(0.6721596, 0.83439493)
+texture = ExtResource("7_272bh")
+
+[node name="Layer3" type="Sprite2D" parent="." unique_id=1095118804]
+modulate = Color(1.3266667, 1.3266667, 1.3266667, 1)
+z_index = -4
+texture_filter = 1
+position = Vector2(420.99997, 363.5)
+scale = Vector2(0.73894185, 0.5875796)
+texture = ExtResource("8_5vw27")
+
+[node name="Layer4" type="Sprite2D" parent="." unique_id=1219056904]
+modulate = Color(1.3266667, 1.3266667, 1.3266667, 1)
+z_index = -4
+texture_filter = 1
+position = Vector2(1272.0001, 363.5)
+scale = Vector2(0.73894185, 0.5875796)
+texture = ExtResource("8_5vw27")
+
+[node name="GameMachine" type="Sprite2D" parent="." unique_id=74265645]
+modulate = Color(1.5383112, 1.1260523, 1.8247963, 1)
+texture_filter = 1
+position = Vector2(860, 498.99997)
+scale = Vector2(0.9500015, 1.0729882)
+texture = ExtResource("9_kek77")
+
+[node name="player" type="AnimatedSprite2D" parent="." unique_id=627750156 node_paths=PackedStringArray("dialogue_label")]
+texture_filter = 1
+position = Vector2(83.00001, 537)
+scale = Vector2(2.1666656, 2.3020818)
+sprite_frames = SubResource("SpriteFrames_cegan")
+frame_progress = 0.8723673
+offset = Vector2(-1.4999542, -1.4769592)
+script = ExtResource("14_074og")
+dialogue_label = NodePath("../Label")
+
+[node name="one more time" type="Sprite2D" parent="." unique_id=314687875]
+texture_filter = 1
+position = Vector2(578.9999, 231.00003)
+scale = Vector2(3.6731343, 3.9200914)
+texture = ExtResource("15_vivmo")
+
+[node name="Box" type="Sprite2D" parent="." unique_id=1741113820]
+texture_filter = 1
+position = Vector2(340.75, 525)
+scale = Vector2(2.2824996, 1.9843749)
+texture = ExtResource("16_2cqfq")
+script = ExtResource("16_yaehf")
+
+[node name="Idle1" type="Sprite2D" parent="." unique_id=996992507]
+texture_filter = 1
+position = Vector2(119.000015, 533)
+scale = Vector2(5.625, 5.916666)
+texture = ExtResource("10_w48qg")
+script = ExtResource("16_yaehf")
+
+[node name="Label" type="Label" parent="." unique_id=683813072]
+texture_filter = 1
+offset_left = 190.0
+offset_top = 518.0
+offset_right = 258.0
+offset_bottom = 549.0
+theme_override_fonts/font = ExtResource("18_cegan")
+theme_override_font_sizes/font_size = 30
+text = "hello"
+script = ExtResource("19_82xsv")

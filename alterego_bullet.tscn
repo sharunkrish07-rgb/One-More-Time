@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c388iwjxostb4"]
+
+[ext_resource type="Script" uid="uid://b21h86t3sylx7" path="res://alterego_bullet.gd" id="1_hrjua"]
+[ext_resource type="Texture2D" uid="uid://claj3xx42njka" path="res://abullet.png" id="1_nmsaj"]
+[ext_resource type="Texture2D" uid="uid://bpawj6qayf62" path="res://alterego/blast1.png" id="3_oso6f"]
+[ext_resource type="Texture2D" uid="uid://cr2h27l8dshy4" path="res://alterego/blast2.png" id="4_5ywet"]
+[ext_resource type="Texture2D" uid="uid://bmx0k24fkysf0" path="res://alterego/blast3.png" id="5_autp3"]
+[ext_resource type="Texture2D" uid="uid://dwj07f3sld1ok" path="res://explosion/explosion6.png" id="6_32utu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_50fiv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nmsaj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_oso6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5ywet")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_autp3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_32utu")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hrjua"]
+radius = 6.0
+
+[node name="Alterego Bullet" type="Area2D" unique_id=1568057188]
+script = ExtResource("1_hrjua")
+
+[node name="Abullet" type="AnimatedSprite2D" parent="." unique_id=2063239812]
+texture_filter = 1
+position = Vector2(2.9802322e-08, 2.2812514)
+scale = Vector2(1.5795455, 1.4951923)
+sprite_frames = SubResource("SpriteFrames_50fiv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1572349349]
+position = Vector2(1, 1)
+shape = SubResource("CircleShape2D_hrjua")

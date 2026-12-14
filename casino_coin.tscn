@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cim1cd7nkd1yh"]
+
+[ext_resource type="Texture2D" uid="uid://d0pup8ni182dg" path="res://casino coin/casino coin1.png" id="1_ltllr"]
+[ext_resource type="Script" uid="uid://degdoa11see5q" path="res://casino_coin.gd" id="1_tn81g"]
+[ext_resource type="Texture2D" uid="uid://iiqqrhdgfedd" path="res://casino coin/casino coin2.png" id="2_tn81g"]
+[ext_resource type="Texture2D" uid="uid://b5v7gsa1e64lk" path="res://casino coin/casino coin3.png" id="3_412t0"]
+[ext_resource type="Texture2D" uid="uid://bwietob5vaemw" path="res://casino coin/expl/casino coine1.png" id="5_6yqwp"]
+[ext_resource type="Texture2D" uid="uid://c18hfwfn4ny8r" path="res://casino coin/expl/casino coine2.png" id="6_rus13"]
+[ext_resource type="Texture2D" uid="uid://b02ajayuma2gk" path="res://casino coin/expl/casino coine3.png" id="7_bwxq7"]
+[ext_resource type="Texture2D" uid="uid://bkqbb8n85miri" path="res://casino coin/expl/casino coine4.png" id="8_rkmgu"]
+[ext_resource type="Texture2D" uid="uid://dx0ghrsnduhuu" path="res://casino coin/expl/casino coine5.png" id="9_5we8s"]
+[ext_resource type="AudioStream" uid="uid://ovp4fdt5q2hs" path="res://sounds/cartoon-bonk.wav" id="10_rus13"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f3rwa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ltllr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tn81g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_412t0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_6yqwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rus13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bwxq7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rkmgu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5we8s")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 14.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yot57"]
+radius = 19.646883
+
+[node name="CasinoCoin" type="CharacterBody2D" unique_id=904722564]
+script = ExtResource("1_tn81g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=315045989]
+texture_filter = 1
+position = Vector2(1.9999981, 0)
+scale = Vector2(1.1979166, 1.1354166)
+sprite_frames = SubResource("SpriteFrames_f3rwa")
+animation = &"explosion"
+frame = 4
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2054557892]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_yot57")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=2019984878]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1139101846]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_yot57")
+
+[node name="death" type="AudioStreamPlayer2D" parent="." unique_id=328642420]
+stream = ExtResource("10_rus13")

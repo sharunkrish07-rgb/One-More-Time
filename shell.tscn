@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bgj1i2uh1vp6f"]
+
+[ext_resource type="Script" uid="uid://cq0ebvamsvgfe" path="res://shell.gd" id="1_et3vo"]
+[ext_resource type="Texture2D" uid="uid://b51fq2xo4nnkw" path="res://bullet.png" id="2_2e587"]
+
+[node name="Shell" type="RigidBody2D" unique_id=1032922235]
+script = ExtResource("1_et3vo")
+
+[node name="Bullet" type="Sprite2D" parent="." unique_id=1788111083]
+texture_filter = 1
+position = Vector2(4.7683716e-07, 0)
+scale = Vector2(1.5714285, 1.6111112)
+texture = ExtResource("2_2e587")

@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://elst0xn32iil"]
+
+[ext_resource type="Script" uid="uid://dgemna2cprj7k" path="res://player.gd" id="1_7jktm"]
+[ext_resource type="Texture2D" uid="uid://b054l6hyqie2x" path="res://player/run1.png" id="1_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://mg1l3vuwr88m" path="res://player/idle1.png" id="2_feb5d"]
+[ext_resource type="Texture2D" uid="uid://dc7picnv3ijyr" path="res://player/run2.png" id="3_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://bvja11lo15450" path="res://player/run3.png" id="4_7jktm"]
+[ext_resource type="Script" uid="uid://d2px3ya1wlxow" path="res://gun.gd" id="6_j5wjh"]
+[ext_resource type="AudioStream" uid="uid://cw05e637u0ony" path="res://sounds/dash.mp3" id="6_xa8c5"]
+[ext_resource type="PackedScene" uid="uid://ctp0o18g7yp8p" path="res://bullet.tscn" id="7_hve3p"]
+[ext_resource type="Texture2D" uid="uid://cibxuq8rioo32" path="res://gun2.png" id="7_vef74"]
+[ext_resource type="AudioStream" uid="uid://rploknc7fj4x" path="res://sounds/walk_final.mp3" id="7_xa8c5"]
+[ext_resource type="AudioStream" uid="uid://cea70mqupeerx" path="res://sounds/thud.mp3" id="8_5b14r"]
+[ext_resource type="Script" uid="uid://cvhl0baof2aa4" path="res://camera_2d.gd" id="8_hve3p"]
+[ext_resource type="AudioStream" uid="uid://5ow44kxfi1pv" path="res://sounds/game_over.mp3" id="9_bnpwn"]
+[ext_resource type="Texture2D" uid="uid://c12kytbvjmevu" path="res://bg.png" id="9_e36ub"]
+[ext_resource type="AudioStream" uid="uid://0m2bcjs80ou5" path="res://sounds/22LR Single MP3.mp3" id="9_vaj68"]
+[ext_resource type="Script" uid="uid://cytc0ivk1i7av" path="res://card_spawner.gd" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://dfkjq8lbh66f5" path="res://cards.tscn" id="11_mfdv2"]
+[ext_resource type="Script" uid="uid://chynqv6mfwxhv" path="res://bowling_ball_spawner.gd" id="12_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://4oqs4fnv523g" path="res://bowling_ball.tscn" id="13_215e1"]
+[ext_resource type="Script" uid="uid://cpl4ph8idvxap" path="res://casino_coin_spawner.gd" id="14_215e1"]
+[ext_resource type="PackedScene" uid="uid://cim1cd7nkd1yh" path="res://casino_coin.tscn" id="15_7sc4i"]
+[ext_resource type="Script" uid="uid://dm41f4sr8leu7" path="res://flower_spawner.gd" id="16_80cx4"]
+[ext_resource type="PackedScene" uid="uid://cafu7hg82vipq" path="res://flower.tscn" id="17_e8heu"]
+[ext_resource type="Script" uid="uid://d2qiym4n5pqpd" path="res://alterego_spawner.gd" id="18_rvswv"]
+[ext_resource type="PackedScene" uid="uid://c2gs5uj6gqbr7" path="res://alterego.tscn" id="19_boyg6"]
+[ext_resource type="Script" uid="uid://bo3m4fkcy5t6d" path="res://wave_manager.gd" id="20_e36ub"]
+[ext_resource type="FontFile" uid="uid://b0bkk27obwns7" path="res://StartSignal.ttf" id="22_x5p1p"]
+[ext_resource type="Script" uid="uid://co7vddly4uxkw" path="res://health_ui.gd" id="23_f1jbl"]
+[ext_resource type="Texture2D" uid="uid://cbo1tsy6yxn04" path="res://heart.png" id="24_vaj68"]
+[ext_resource type="AudioStream" uid="uid://conm66mqf7x2h" path="res://sounds/wave_clear.mp3" id="27_36jdj"]
+[ext_resource type="AudioStream" uid="uid://camvfmd78u6k6" path="res://sounds/transition.mp3" id="28_xfvwf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fc0e3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e2o6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_feb5d")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_feb5d")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e2o6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fc0e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7jktm")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(17, 28)
+
+[node name="Node2D" type="Node2D" unique_id=1759034290]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1411615615 groups=["player"]]
+position = Vector2(377, 209)
+collision_mask = 4
+script = ExtResource("1_7jktm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=1350608026]
+texture_filter = 1
+position = Vector2(126.5, 72.5)
+scale = Vector2(2.0208333, 1.9791666)
+sprite_frames = SubResource("SpriteFrames_fc0e3")
+animation = &"run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=469095445]
+position = Vector2(128, 71)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="player_marker" type="Marker2D" parent="player" unique_id=894097471]
+
+[node name="dash" type="AudioStreamPlayer2D" parent="player" unique_id=1176855202]
+stream = ExtResource("6_xa8c5")
+volume_db = -4.571
+
+[node name="walk" type="AudioStreamPlayer2D" parent="player" unique_id=122219897]
+stream = ExtResource("7_xa8c5")
+
+[node name="damage" type="AudioStreamPlayer2D" parent="player" unique_id=779548499]
+stream = ExtResource("8_5b14r")
+
+[node name="game over" type="AudioStreamPlayer2D" parent="player" unique_id=1897728565]
+stream = ExtResource("9_bnpwn")
+
+[node name="Gun" type="Node2D" parent="." unique_id=2058103387 groups=["player"]]
+script = ExtResource("6_j5wjh")
+bullet_scene = ExtResource("7_hve3p")
+
+[node name="Sprite2D" type="Sprite2D" parent="Gun" unique_id=652253072]
+texture_filter = 1
+position = Vector2(140, 75)
+scale = Vector2(0.9647725, 0.9291668)
+texture = ExtResource("7_vef74")
+
+[node name="Muzzle" type="Marker2D" parent="Gun" unique_id=1521208814]
+position = Vector2(151, 70)
+
+[node name="ShellEject" type="Marker2D" parent="Gun" unique_id=1558020461]
+position = Vector2(127, 74)
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="Gun" unique_id=1330014840]
+stream = ExtResource("9_vaj68")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1806534763]
+position = Vector2(577, 325)
+script = ExtResource("8_hve3p")
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=1980311136]
+z_index = -15
+position = Vector2(576.5, 324.5)
+scale = Vector2(1, 0.9984568)
+texture = ExtResource("9_e36ub")
+
+[node name="Spawners" type="Node2D" parent="." unique_id=1644216306]
+
+[node name="card_spawner" type="Node2D" parent="Spawners" unique_id=475216195]
+script = ExtResource("10_hve3p")
+card_scene = ExtResource("11_mfdv2")
+
+[node name="BowlingBallSpawner" type="Node2D" parent="Spawners" unique_id=1714893373]
+position = Vector2(124, 71)
+script = ExtResource("12_lc2xo")
+bowling_ball_scene = ExtResource("13_215e1")
+
+[node name="CasinoCoinSpawner" type="Node2D" parent="Spawners" unique_id=2099635463]
+script = ExtResource("14_215e1")
+coin_scene = ExtResource("15_7sc4i")
+
+[node name="FlowerSpawner" type="Node2D" parent="Spawners" unique_id=83381683]
+script = ExtResource("16_80cx4")
+flower_scene = ExtResource("17_e8heu")
+
+[node name="AlteregoSpawner" type="Node2D" parent="Spawners" unique_id=1986015894]
+script = ExtResource("18_rvswv")
+alterego_scene = ExtResource("19_boyg6")
+
+[node name="WaveManager" type="Node2D" parent="." unique_id=1447773080]
+script = ExtResource("20_e36ub")
+
+[node name="wave clear" type="AudioStreamPlayer2D" parent="WaveManager" unique_id=939582519]
+stream = ExtResource("27_36jdj")
+
+[node name="game done" type="AudioStreamPlayer2D" parent="WaveManager" unique_id=2116949270]
+stream = ExtResource("28_xfvwf")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=194828184]
+
+[node name="WaveLabel" type="Label" parent="UI" unique_id=1743576120]
+texture_filter = 1
+offset_left = 466.0
+offset_top = 41.0
+offset_right = 620.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("22_x5p1p")
+theme_override_font_sizes/font_size = 25
+text = "WAVE 1 / 11"
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=1781319230]
+texture_filter = 1
+offset_left = 516.0
+offset_top = 86.0
+offset_right = 553.0
+offset_bottom = 109.0
+theme_override_fonts/font = ExtResource("22_x5p1p")
+theme_override_font_sizes/font_size = 20
+text = "30"
+
+[node name="DeathPanel" type="Panel" parent="UI" unique_id=433020042]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOverLabel" type="Label" parent="UI/DeathPanel" unique_id=922030665]
+modulate = Color(0.72156864, 0.09019608, 0.23529412, 1)
+z_index = 10
+texture_filter = 1
+layout_mode = 0
+offset_left = 311.0
+offset_top = 219.0
+offset_right = 827.0
+offset_bottom = 293.0
+theme_override_fonts/font = ExtResource("22_x5p1p")
+theme_override_font_sizes/font_size = 73
+text = "GAME OVER!!!"
+
+[node name="RestartButton" type="Button" parent="UI/DeathPanel" unique_id=183171220]
+modulate = Color(1, 0.5411765, 0.5019608, 1)
+texture_filter = 1
+layout_mode = 0
+offset_left = 463.0
+offset_top = 334.0
+offset_right = 615.0
+offset_bottom = 378.0
+theme_override_fonts/font = ExtResource("22_x5p1p")
+theme_override_font_sizes/font_size = 36
+text = "Restart"
+
+[node name="ThanksLabel" type="Label" parent="UI/DeathPanel" unique_id=70772466]
+modulate = Color(1, 0.08627451, 0.5764706, 1)
+texture_filter = 1
+layout_mode = 0
+offset_left = 335.0
+offset_top = 561.0
+offset_right = 375.0
+offset_bottom = 601.0
+theme_override_fonts/font = ExtResource("22_x5p1p")
+theme_override_font_sizes/font_size = 40
+
+[node name="Health UI" type="Control" parent="UI" unique_id=2066420597]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = -25.0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 60.0
+script = ExtResource("23_f1jbl")
+heart_texture = ExtResource("24_vaj68")
+
+[connection signal="pressed" from="UI/DeathPanel/RestartButton" to="WaveManager" method="_on_restart_button_pressed"]

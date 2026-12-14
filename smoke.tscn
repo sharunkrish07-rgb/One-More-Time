@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b1b50t0tjg7vr"]
+
+[ext_resource type="Texture2D" uid="uid://gqhmnk5nhpdi" path="res://ChatGPT Image May 26, 2026, 03_50_15 PM.png" id="1_niign"]
+
+[sub_resource type="Gradient" id="Gradient_q5dlx"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.988235, 0.988235, 0.988235, 0.0666667, 0.847059, 0.882353, 1, 0.0588235, 1, 1, 1, 0.0313726)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fm8k7"]
+gradient = SubResource("Gradient_q5dlx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7plk7"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(-1, 0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 5.0
+color = Color(0.894118, 0.470588, 0.803922, 1)
+color_ramp = SubResource("GradientTexture1D_fm8k7")
+
+[node name="smoke" type="Node2D" unique_id=241264809]
+z_index = -1
+
+[node name="SmokeParticles" type="GPUParticles2D" parent="." unique_id=1929332429]
+modulate = Color(1.224127, 1.224127, 1.224127, 1)
+self_modulate = Color(0.6933762, 0.6933762, 0.6933762, 1)
+z_index = -2
+texture_filter = 1
+position = Vector2(623, 490)
+amount = 14
+texture = ExtResource("1_niign")
+lifetime = 9.35
+randomness = 0.4
+use_fixed_seed = true
+seed = 1758551516
+process_material = SubResource("ParticleProcessMaterial_7plk7")

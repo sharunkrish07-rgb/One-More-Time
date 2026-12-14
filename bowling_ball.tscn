@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://4oqs4fnv523g"]
+
+[ext_resource type="Script" uid="uid://c8dc55i1xc7t7" path="res://bowling_ball.gd" id="1_3yxd4"]
+[ext_resource type="Texture2D" uid="uid://ctelo3uw0spw2" path="res://ball/spike.png" id="2_ef1el"]
+[ext_resource type="Texture2D" uid="uid://cvycpwueo71m1" path="res://ball/ball1.png" id="3_jgak8"]
+[ext_resource type="Texture2D" uid="uid://cinlpww75x6t1" path="res://ball/ball2.png" id="4_e3ipd"]
+[ext_resource type="Texture2D" uid="uid://b0f4hxfw6r4kr" path="res://ball/ball3.png" id="5_4rght"]
+[ext_resource type="Texture2D" uid="uid://dpwk74d1hs3tg" path="res://ball/ball4.png" id="6_erni0"]
+[ext_resource type="Texture2D" uid="uid://cs7idw1jluvx0" path="res://ball/ball5.png" id="7_32ema"]
+[ext_resource type="Texture2D" uid="uid://j53gsbkm8bkn" path="res://ball/ball6.png" id="8_qjbiu"]
+[ext_resource type="Texture2D" uid="uid://blgsfrv6esxdn" path="res://ball/ball7.png" id="9_4xv1h"]
+[ext_resource type="Texture2D" uid="uid://2geo5pv5mocr" path="res://explosion/explosion1.png" id="10_pwou1"]
+[ext_resource type="Texture2D" uid="uid://csxsd11ws6iro" path="res://explosion/explosion2.png" id="11_nt7qe"]
+[ext_resource type="Texture2D" uid="uid://dp5r3t2fefyjr" path="res://explosion/explosion3.png" id="12_og0o5"]
+[ext_resource type="Texture2D" uid="uid://5gdbxgvlnrhk" path="res://explosion/explosion4.png" id="13_iksjd"]
+[ext_resource type="Texture2D" uid="uid://c8sm0c7v5ckwu" path="res://explosion/explosion5.png" id="14_6lf23"]
+[ext_resource type="Texture2D" uid="uid://dwj07f3sld1ok" path="res://explosion/explosion6.png" id="15_a5a6b"]
+[ext_resource type="AudioStream" uid="uid://ovp4fdt5q2hs" path="res://sounds/cartoon-bonk.wav" id="16_jgak8"]
+[ext_resource type="AudioStream" uid="uid://yinrtqhgqyhg" path="res://sounds/Ninja Jump 1.wav" id="17_e3ipd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l2kkj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ef1el")
+}],
+"loop": true,
+"name": &"arrow",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jgak8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_e3ipd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4rght")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_erni0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_32ema")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qjbiu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4xv1h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_pwou1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_nt7qe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_og0o5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_iksjd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6lf23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_a5a6b")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 13.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_44xeu"]
+radius = 29.732138
+
+[node name="BowlingBall" type="CharacterBody2D" unique_id=1539182579]
+script = ExtResource("1_3yxd4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1659460828]
+texture_filter = 1
+position = Vector2(4.5474735e-13, 4.999999)
+scale = Vector2(2.3958333, 2.3333335)
+sprite_frames = SubResource("SpriteFrames_l2kkj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1249672401]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_44xeu")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1279368084]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=404056113]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_44xeu")
+
+[node name="death" type="AudioStreamPlayer2D" parent="." unique_id=251245754]
+stream = ExtResource("16_jgak8")
+
+[node name="dash" type="AudioStreamPlayer2D" parent="." unique_id=1554393151]
+stream = ExtResource("17_e3ipd")

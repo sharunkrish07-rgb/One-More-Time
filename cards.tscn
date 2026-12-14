@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dfkjq8lbh66f5"]
+
+[ext_resource type="Script" uid="uid://c1c6scwi88pkd" path="res://cards.gd" id="1_lxuwv"]
+[ext_resource type="Texture2D" uid="uid://cpcb66k7kh4u4" path="res://card/heart card1.png" id="2_tvm60"]
+[ext_resource type="Texture2D" uid="uid://dl4opruwslojs" path="res://card/heart card2.png" id="3_3i3ue"]
+[ext_resource type="Texture2D" uid="uid://dps4cwjc150x8" path="res://card/heart card3.png" id="4_wjb35"]
+[ext_resource type="Texture2D" uid="uid://2geo5pv5mocr" path="res://explosion/explosion1.png" id="5_m1y0l"]
+[ext_resource type="Texture2D" uid="uid://csxsd11ws6iro" path="res://explosion/explosion2.png" id="6_qwv4i"]
+[ext_resource type="Texture2D" uid="uid://dp5r3t2fefyjr" path="res://explosion/explosion3.png" id="7_kveal"]
+[ext_resource type="Texture2D" uid="uid://c8sm0c7v5ckwu" path="res://explosion/explosion5.png" id="8_oxwvo"]
+[ext_resource type="Texture2D" uid="uid://dwj07f3sld1ok" path="res://explosion/explosion6.png" id="9_e6qpt"]
+[ext_resource type="AudioStream" uid="uid://c1ijywf4wcgd5" path="res://sounds/foley-paper-swipe.wav" id="10_qwv4i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tf7qb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tvm60")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3i3ue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wjb35")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_m1y0l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qwv4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kveal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_oxwvo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_e6qpt")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 11.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1y0l"]
+size = Vector2(19, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwv4i"]
+size = Vector2(20, 28)
+
+[node name="Cards" type="CharacterBody2D" unique_id=1072880233 groups=["cards"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_lxuwv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1259690099]
+texture_filter = 1
+position = Vector2(2.000002, 14)
+scale = Vector2(1.8125001, 1.875)
+sprite_frames = SubResource("SpriteFrames_tf7qb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=179616895]
+position = Vector2(-0.5, 3)
+shape = SubResource("RectangleShape2D_m1y0l")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2123477016]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=218179360]
+position = Vector2(-1, 3)
+shape = SubResource("RectangleShape2D_qwv4i")
+
+[node name="death" type="AudioStreamPlayer2D" parent="." unique_id=1666665405]
+stream = ExtResource("10_qwv4i")

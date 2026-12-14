@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://cafu7hg82vipq"]
+
+[ext_resource type="Script" uid="uid://jr2gbn7kfd5w" path="res://flower.gd" id="1_5br1a"]
+[ext_resource type="Texture2D" uid="uid://cj6fshnupks06" path="res://flower/luck_flowr1.png" id="1_jqc1q"]
+[ext_resource type="Texture2D" uid="uid://drhmtb4a8kuo1" path="res://flower/luck_flowr2.png" id="2_5br1a"]
+[ext_resource type="Texture2D" uid="uid://ciig7igy2eskq" path="res://flower/luck_flowr3.png" id="3_gjaxe"]
+[ext_resource type="Texture2D" uid="uid://dy8kxvesopr5x" path="res://flower/luck_flowr4.png" id="4_tpvkb"]
+[ext_resource type="Texture2D" uid="uid://bktfg0ukhe007" path="res://flower/luck_flowr5.png" id="5_uxbx0"]
+[ext_resource type="Texture2D" uid="uid://b4pkcgmpepxt1" path="res://flower/luck_flowr6.png" id="6_tqiho"]
+[ext_resource type="Texture2D" uid="uid://ci5y6mwpymfen" path="res://flower/luck_flowr7.png" id="7_htpoq"]
+[ext_resource type="Texture2D" uid="uid://cmr0ku8b8l2n5" path="res://flower/luck_flowr8.png" id="8_omfhg"]
+[ext_resource type="Texture2D" uid="uid://cel5dax7g8vjm" path="res://flower/luck_flowr9.png" id="9_dqukc"]
+[ext_resource type="Texture2D" uid="uid://dtee12e75pnjy" path="res://flower/luck_flowr10.png" id="10_jcld2"]
+[ext_resource type="Texture2D" uid="uid://dtgx82dqq4ss2" path="res://flower/void/void1.png" id="11_6x3lj"]
+[ext_resource type="Texture2D" uid="uid://cgje5gktj6hou" path="res://void_set/vs1.png" id="12_htpoq"]
+[ext_resource type="Texture2D" uid="uid://dhym4msrts8pr" path="res://flower/void/void2.png" id="12_rt6ah"]
+[ext_resource type="Texture2D" uid="uid://c2jen5we62bg1" path="res://flower/void/void3.png" id="13_et18l"]
+[ext_resource type="Texture2D" uid="uid://bqedmatrqh7q" path="res://void_set/vs2.png" id="13_omfhg"]
+[ext_resource type="Texture2D" uid="uid://re5hh2nxrvnk" path="res://void_set/vs3.png" id="14_dqukc"]
+[ext_resource type="Texture2D" uid="uid://jjc8o43k11q5" path="res://flower/void/void4.png" id="14_w8gyk"]
+[ext_resource type="Texture2D" uid="uid://guo55j71ow3w" path="res://void_set/vs4.png" id="15_jcld2"]
+[ext_resource type="Texture2D" uid="uid://b6r28b2qb02u7" path="res://void_set/vs5.png" id="16_6x3lj"]
+[ext_resource type="Script" uid="uid://53ghabe8reaw" path="res://flower_area.gd" id="21_omfhg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cslf0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jqc1q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5br1a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gjaxe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tpvkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uxbx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tqiho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_htpoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_omfhg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dqukc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jcld2")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jqc1q")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_htpoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_omfhg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_dqukc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_jcld2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_6x3lj")
+}],
+"loop": false,
+"name": &"regain",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_6x3lj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rt6ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_et18l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_w8gyk")
+}],
+"loop": true,
+"name": &"void",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jiqfl"]
+size = Vector2(63, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k38bg"]
+size = Vector2(34.169495, 24.928177)
+
+[node name="Flower" type="CharacterBody2D" unique_id=1824758576 groups=["flower"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_5br1a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1212626735]
+texture_filter = 1
+position = Vector2(-2, 14.000001)
+scale = Vector2(1.8437499, 1.8854167)
+sprite_frames = SubResource("SpriteFrames_cslf0")
+animation = &"regain"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1791930827]
+position = Vector2(-1.5, -1.5)
+shape = SubResource("RectangleShape2D_jiqfl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=839645825]
+script = ExtResource("21_omfhg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2116866568]
+position = Vector2(-0.49999952, -0.5000019)
+scale = Vector2(1.8437499, 1.8854167)
+shape = SubResource("RectangleShape2D_k38bg")
