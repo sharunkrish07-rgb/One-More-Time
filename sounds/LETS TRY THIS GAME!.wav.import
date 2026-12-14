@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://da7v0anrje0dk"
+path="res://.godot/imported/LETS TRY THIS GAME!.wav-cb8b6e9e67d8cc0a15a8236ef1798075.sample"
+
+[deps]
+
+source_file="res://sounds/LETS TRY THIS GAME!.wav"
+dest_files=["res://.godot/imported/LETS TRY THIS GAME!.wav-cb8b6e9e67d8cc0a15a8236ef1798075.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
